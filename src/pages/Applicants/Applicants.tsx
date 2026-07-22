@@ -68,9 +68,7 @@ export default function Applicants() {
 
   return (
     <DashboardLayout>
-      <h1 className="text-2xl md:text-3xl font-bold mb-4">
-        Applicants
-      </h1>
+      <h1 className="text-2xl md:text-3xl font-bold mb-4">Applicants</h1>
 
       <input
         type="text"
@@ -84,77 +82,59 @@ export default function Applicants() {
       />
 
       <div className="flex gap-3 mb-6 flex-wrap">
-  {["all", "pending", "accepted", "rejected"].map(
-    (status) => (
-      <button
-        key={status}
-        onClick={() => {
-          setStatusFilter(status);
-          setCurrentPage(1);
-        }}
-        className={`px-3 py-1.5 text-sm rounded-lg capitalize border transition ${
-          statusFilter === status
-            ? "bg-blue-600 text-white"
-            : "hover:bg-slate-100"
-        }`}
-      >
-        {status}
-      </button>
-    )
-  )}
+        {[
+          "all",
+          "pending",
+          "accepted",
+          "rejected",
+        ].map((status) => (
+          <button
+            key={status}
+            onClick={() => {
+              setStatusFilter(status);
+              setCurrentPage(1);
+            }}
+            className={`px-3 py-1.5 text-sm rounded-lg capitalize border transition ${
+              statusFilter === status
+                ? "bg-blue-600 text-white"
+                : "hover:bg-slate-100"
+            }`}
+          >
+            {status}
+          </button>
+        ))}
 
-  <select
-    value={sortOrder}
-    onChange={(e) => {
-      setSortOrder(e.target.value);
-      setCurrentPage(1);
-    }}
-    className="px-3 py-1.5 rounded-lg border text-sm"
-  >
-    <option value="asc">
-      Name A-Z
-    </option>
-
-    <option value="desc">
-      Name Z-A
-    </option>
-  </select>
-</div>
+        <select
+          value={sortOrder}
+          onChange={(e) => {
+            setSortOrder(e.target.value);
+            setCurrentPage(1);
+          }}
+          className="px-3 py-1.5 rounded-lg border text-sm"
+        >
+          <option value="asc">Name A-Z</option>
+          <option value="desc">Name Z-A</option>
+        </select>
+      </div>
 
       {loading ? (
-  <p>Loading applicants...</p>
-) : error ? (
-  <div className="bg-red-100 text-red-700 p-4 rounded-lg">
-    {error}
-  </div>
-) : filteredApplicants.length === 0 ? (
-        <p className="text-slate-500">
-          No applicants found.
-        </p>
+        <p>Loading applicants...</p>
+      ) : error ? (
+        <div className="bg-red-100 text-red-700 p-4 rounded-lg">{error}</div>
+      ) : filteredApplicants.length === 0 ? (
+        <p className="text-slate-500">No applicants found.</p>
       ) : (
         <>
-          <div className="bg-white rounded-xl shadow border overflow-x-auto">
-            <table className="w-full min-w-[700px]">
+          <div className="hidden md:block bg-white rounded-xl shadow border overflow-hidden">
+            <table className="w-full">
               <thead className="bg-slate-100">
                 <tr>
-                  <th className="text-left p-2 md:p-4">
-                    Name
-                  </th>
-
-                  <th className="hidden md:table-cell text-left p-4">
-                    Email
-                  </th>
-
-                  <th className="text-left p-2 md:p-4">
-                    Track
-                  </th>
-
-                  <th className="text-left p-2 md:p-4">
-                    Status
-                  </th>
+                  <th className="text-left p-2 md:p-4">Name</th>
+                  <th className="hidden md:table-cell text-left p-4">Email</th>
+                  <th className="text-left p-2 md:p-4">Track</th>
+                  <th className="text-left p-2 md:p-4">Status</th>
                 </tr>
               </thead>
-
               <tbody>
                 {paginatedApplicants.map((app: any) => (
                   <tr
@@ -162,25 +142,17 @@ export default function Applicants() {
                     onClick={() => navigate(`/applicants/${app.id}`)}
                     className="border-t hover:bg-slate-50 cursor-pointer"
                   >
-                    <td className="p-2 md:p-4">
-                      {app.fullName}
-                    </td>
-
-                    <td className="hidden md:table-cell p-4">
-                      {app.email}
-                    </td>
-                    <td className="p-2 md:p-4">
-                      {app.track}
-                    </td>
-
+                    <td className="p-2 md:p-4">{app.fullName}</td>
+                    <td className="hidden md:table-cell p-4">{app.email}</td>
+                    <td className="p-2 md:p-4">{app.track}</td>
                     <td className="p-2 md:p-4">
                       <span
                         className={`px-3 py-1 rounded-full text-white text-sm capitalize ${
                           app.status === "accepted"
                             ? "bg-green-600"
                             : app.status === "rejected"
-                            ? "bg-red-600"
-                            : "bg-yellow-500"
+                              ? "bg-red-600"
+                              : "bg-yellow-500"
                         }`}
                       >
                         {app.status}
@@ -192,12 +164,37 @@ export default function Applicants() {
             </table>
           </div>
 
+          <div className="md:hidden space-y-4">
+            {paginatedApplicants.map((app: any) => (
+              <div
+                key={app.id}
+                onClick={() => navigate(`/applicants/${app.id}`)}
+                className="bg-white rounded-xl shadow border p-4 cursor-pointer"
+              >
+                <h2 className="font-bold text-lg">{app.fullName}</h2>
+                <p className="text-sm text-slate-500">{app.email}</p>
+                <p className="mt-2">
+                  <strong>Track:</strong> {app.track}
+                </p>
+                <span
+                  className={`inline-block mt-3 px-3 py-1 rounded-full text-white text-sm capitalize ${
+                    app.status === "accepted"
+                      ? "bg-green-600"
+                      : app.status === "rejected"
+                        ? "bg-red-600"
+                        : "bg-yellow-500"
+                  }`}
+                >
+                  {app.status}
+                </span>
+              </div>
+            ))}
+          </div>
+
           <div className="flex justify-center items-center gap-4 mt-6">
             <button
               disabled={currentPage === 1}
-              onClick={() =>
-                setCurrentPage(currentPage - 1)
-              }
+              onClick={() => setCurrentPage(currentPage - 1)}
               className="px-4 py-2 rounded-lg border disabled:opacity-50"
             >
               Previous
@@ -209,9 +206,7 @@ export default function Applicants() {
 
             <button
               disabled={currentPage === totalPages}
-              onClick={() =>
-                setCurrentPage(currentPage + 1)
-              }
+              onClick={() => setCurrentPage(currentPage + 1)}
               className="px-4 py-2 rounded-lg border disabled:opacity-50"
             >
               Next
