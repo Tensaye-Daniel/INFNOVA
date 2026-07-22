@@ -54,11 +54,11 @@ export default function ApplicantDetails() {
 
   return (
     <DashboardLayout>
-      <h1 className="text-3xl font-bold mb-8">
+      <h1 className="text-2xl md:text-3xl font-bold mb-6">
         {applicant.fullName}
       </h1>
 
-      <div className="bg-white rounded-2xl shadow p-8 space-y-4">
+      <div className="bg-white rounded-2xl shadow p-4 md:p-8 space-y-4">
         <p><strong>Email:</strong> {applicant.email}</p>
         <p><strong>Phone:</strong> {applicant.phoneNumber}</p>
         <p><strong>Country:</strong> {applicant.country}</p>
@@ -79,9 +79,17 @@ export default function ApplicantDetails() {
           </span>
         </div>
 
-        <p><strong>Portfolio:</strong> {applicant.portfolioUrl}</p>
-        <p><strong>GitHub:</strong> {applicant.githubUrl}</p>
-        <p><strong>LinkedIn:</strong> {applicant.linkedInUrl}</p>
+       <p className="break-all">
+  <strong>Portfolio:</strong> {applicant.portfolioUrl}
+</p>
+
+<p className="break-all">
+  <strong>GitHub:</strong> {applicant.githubUrl}
+</p>
+
+<p className="break-all">
+  <strong>LinkedIn:</strong> {applicant.linkedInUrl}
+</p>
 
         <div>
           <strong>Skills:</strong>
