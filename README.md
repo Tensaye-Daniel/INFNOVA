@@ -200,6 +200,4 @@ More detailed activity tracking
 ---
 
 👨‍💻 Developer
-
-Built as part of the INFNOVA Technologies Frontend Internship Challenge.
-This version looks much closer to what an engineering team expects in a GitHub submission. It explains what you built, why you built it that way, and how it works. 👍
+TENSAYE DANIEL
