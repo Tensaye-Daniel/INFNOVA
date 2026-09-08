@@ -7,8 +7,7 @@ The application allows administrators to manage internship applications efficien
 
 ## 🚀 Live Demo
 
-Deployment URL:  
-(Add your Vercel URL here)
+Deployment URL:  https://infnova-intern.vercel.app/api
 
 ## 📌 Project Overview
 
